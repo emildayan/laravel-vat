@@ -12,11 +12,16 @@ use DvK\Vat\Validator;
 
 use Orchestra\Testbench\TestCase;
 
-class ServiceProviderTest extends TestCase
+class FacadesTest extends TestCase
 {
+    protected function getPackageProviders($app)
+    {
+        return [\DvK\Laravel\Vat\VatServiceProvider::class];
+    }
+
     public function testCountries() 
     {
-        self::assertEquals((new Countries())->all(), CountriesFacade::all());
+        self::assertEquals((new \DvK\Laravel\Vat\Countries())->all(), CountriesFacade::all());
     }
 
     public function testRates() 
