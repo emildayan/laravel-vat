@@ -46,7 +46,7 @@ class VatServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->singleton( Countries::class, function (Container $app) {
-            return new Countries();
+            return new \DvK\Laravel\Vat\Countries();
         });
 
         $this->app->singleton( Validator::class, function (Container $app) {
